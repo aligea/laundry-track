@@ -1,68 +1,132 @@
-# CodeIgniter 4 Application Starter
+# 🧺 Laundry Track — Modular CodeIgniter 4 Application
 
-## What is CodeIgniter?
+Laundry Track adalah aplikasi manajemen laundry berbasis web menggunakan **CodeIgniter 4** dengan arsitektur **modular HMVC**.  
+Aplikasi ini membantu usaha laundry dalam mengelola order, pelanggan, layanan, pembayaran, dan status cucian secara efisien.
 
-CodeIgniter is a PHP full-stack web framework that is light, fast, flexible and secure.
-More information can be found at the [official site](https://codeigniter.com).
+---
 
-This repository holds a composer-installable app starter.
-It has been built from the
-[development repository](https://github.com/codeigniter4/CodeIgniter4).
+## 🚀 Fitur Utama
+- Login & Register menggunakan **CodeIgniter Shield**
+- Manajemen Pelanggan
+- Manajemen Order & Detail Order
+- Status Pengerjaan (Received → Washing → Ironing → Ready → Delivered)
+- Manajemen Pembayaran & Invoice
+- Dashboard Ringkasan Pendapatan & Status Order
+- Log Aktivitas (Opsional)
+- Support AJAX API
 
-More information about the plans for version 4 can be found in [CodeIgniter 4](https://forum.codeigniter.com/forumdisplay.php?fid=28) on the forums.
+---
 
-You can read the [user guide](https://codeigniter.com/user_guide/)
-corresponding to the latest version of the framework.
+## 📁 Struktur Proyek (Modular)
+app/
+└── Modules/
+├── Auth/
+├── Dashboard/
+├── Customers/
+├── Orders/
+├── Services/
+├── Payments/
+└── Profile/
+public/
+writable/
+vendor/
 
-## Installation & updates
+---
 
-`composer create-project codeigniter4/appstarter` then `composer update` whenever
-there is a new release of the framework.
+Setiap module berisi:
+Config/
+Controllers/
+Models/
+Views/
 
-When updating, check the release notes to see if there are any changes you might need to apply
-to your `app` folder. The affected files can be copied or merged from
-`vendor/codeigniter4/framework/app`.
+---
 
-## Setup
+## 🛠️ Teknologi yang Digunakan
+| Komponen | Versi / Teknologi |
+|---------|-------------------|
+| Backend | CodeIgniter 4 |
+| Autentikasi | CodeIgniter Shield |
+| Database | MySQL/MariaDB |
+| UI | AdminLTE-4.0.0-rc4 |
+| Response | MVC + AJAX/JSON |
 
-Copy `env` to `.env` and tailor for your app, specifically the baseURL
-and any database settings.
+---
 
-## Important Change with index.php
+## 📦 Instalasi & Setup
 
-`index.php` is no longer in the root of the project! It has been moved inside the *public* folder,
-for better security and separation of components.
+### 1️⃣ Clone Repository
+```bash
+git clone https://github.com/aligea/laundry-track.git
+cd laundry-track
+```
 
-This means that you should configure your web server to "point" to your project's *public* folder, and
-not to the project root. A better practice would be to configure a virtual host to point there. A poor practice would be to point your web server to the project root and expect to enter *public/...*, as the rest of your logic and the
-framework are exposed.
+### 2️⃣ Install Dependencies
+```bash
+composer install
+```
 
-**Please** read the user guide for a better explanation of how CI4 works!
+### 3️⃣ Copy File ENV
+```bash
+cp env .env
+```
 
-## Repository Management
+### 4️⃣ Konfigurasi .env
+Sesuaikan database & app URL:
+```bash
+CI_ENVIRONMENT = development
 
-We use GitHub issues, in our main repository, to track **BUGS** and to track approved **DEVELOPMENT** work packages.
-We use our [forum](http://forum.codeigniter.com) to provide SUPPORT and to discuss
-FEATURE REQUESTS.
+app.baseURL = 'http://localhost:8080'
 
-This repository is a "distribution" one, built by our release preparation script.
-Problems with it can be raised on our forum, or as issues in the main repository.
+database.default.hostname = localhost
+database.default.database = laundrytrack
+database.default.username = root
+database.default.password = 
+database.default.DBDriver = MySQLi
+```
 
-## Server Requirements
+## 🗄️ Migrasi Database
 
-PHP version 8.1 or higher is required, with the following extensions installed:
+1️⃣ Jalankan migrasi Shield
+```
+php spark migrate --all
+```
 
-- [intl](http://php.net/manual/en/intl.requirements.php)
-- [mbstring](http://php.net/manual/en/mbstring.installation.php)
+2️⃣ Jalankan seeder Shield untuk admin
+```
+php spark db:seed AuthSeeder
+```
 
-> [!WARNING]
-> - The end of life date for PHP 7.4 was November 28, 2022.
-> - The end of life date for PHP 8.0 was November 26, 2023.
-> - If you are still using PHP 7.4 or 8.0, you should upgrade immediately.
-> - The end of life date for PHP 8.1 will be December 31, 2025.
+## ▶️ Menjalankan Aplikasi
+```
+php spark serve
+```
+Buka di browser:
+```
+http://localhost:8080
+```
 
-Additionally, make sure that the following extensions are enabled in your PHP:
+## 📌 TODO (Roadmap)
+	•	Notifikasi WhatsApp ke pelanggan
+	•	Multi-Outlet Laundry
+	•	Export laporan ke Excel/PDF
+	•	Mobile App API
 
-- json (enabled by default - don't turn it off)
-- [mysqlnd](http://php.net/manual/en/mysqlnd.install.php) if you plan to use MySQL
-- [libcurl](http://php.net/manual/en/curl.requirements.php) if you plan to use the HTTP\CURLRequest library
+## 👨‍💻 Kontribusi
+
+Pull Request dipersilakan.
+Standar commit:
+```
+feat: tambah fitur pembayaran
+fix: perbaikan validasi email
+refactor: pemisahan layer repository
+```
+
+📝 Lisensi
+
+MIT License — silakan gunakan dan modifikasi sesuai kebutuhan.
+
+⸻
+
+💙 Terima kasih telah menggunakan Laundry Track
+
+Jika proyek ini bermanfaat, jangan lupa ⭐ di GitHub!
